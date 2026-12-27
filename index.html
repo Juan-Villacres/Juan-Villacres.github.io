@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Carlos Villacrés · apps, datos y sistemas complejos</title>
+<meta name="description" content="Físico y filósofo en Quito. Diseño y construyo apps con modelos matemáticos e inteligencia artificial: Ayni, una feria de trueque sin dinero regulada por ecuaciones de Lotka-Volterra.">
+<meta property="og:title" content="Juan Carlos Villacrés · apps, datos y sistemas complejos">
+<meta property="og:description" content="Apps con modelos matemáticos e IA. Proyecto principal: Ayni, trueque sin dinero en Quito.">
+<meta property="og:image" content="https://juan-villacres.github.io/img/ayni-capturas.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/ayni-icono.png">
+<style>
+@font-face{font-family:"Heros Cn";src:url(fonts/heros-cn-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{
+  --tinta:#15110E; --papel:#F6F1E7; --sol:#F5C000; --rojo:#D3261C; --azul:#1E3A8A; --gris:#5E5650; --linea:#D9D0C1;
+  --cond:"Heros Cn","Arial Narrow","Roboto Condensed",sans-serif;
+  --texto:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+a{color:var(--azul);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.cond{font-family:var(--cond);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+
+/* barra */
+.top{position:sticky;top:0;z-index:5;background:var(--tinta);color:var(--papel)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:54px}
+.top b{font-family:var(--cond);font-size:20px;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:18px;font-family:var(--cond);font-size:17px}
+.top nav a{color:var(--papel);text-decoration:none}
+.top nav a:hover{color:var(--sol)}
+.lang{background:none;border:2px solid var(--sol);color:var(--sol);font:700 14px var(--cond);padding:4px 10px;cursor:pointer}
+@media (max-width:720px){.top nav{display:none}}
+
+/* portada */
+.hero{position:relative;overflow:hidden;border-bottom:6px solid var(--tinta)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(54px,9vw,112px);margin:0 0 18px;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--rojo)}
+.hero p.lead{font-size:21px;max-width:34em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:700 18px var(--cond);text-decoration:none;padding:12px 20px;border:3px solid var(--tinta);color:var(--tinta);background:var(--sol);box-shadow:5px 5px 0 var(--tinta)}
+.btn.alt{background:var(--papel)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--tinta)}
+.plano{position:relative;background:var(--tinta);border:3px solid var(--tinta);aspect-ratio:1/1}
+.plano canvas{display:block;width:100%;height:100%}
+.plano figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;color:var(--papel);font-size:14px;line-height:1.4;background:linear-gradient(transparent,rgba(21,17,14,.92) 35%)}
+.plano figcaption code{color:var(--sol);font-size:13px}
+.cuña{position:absolute;right:-120px;top:-80px;width:340px;height:340px;background:var(--rojo);transform:rotate(18deg);z-index:-1;opacity:.95}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.plano{max-width:420px}.cuña{display:none}}
+
+/* secciones */
+section{padding:72px 0;border-bottom:2px solid var(--linea)}
+section > .wrap > h2{font-size:clamp(38px,5.4vw,60px);margin:0 0 30px;text-transform:uppercase}
+.bloque{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+@media (max-width:820px){.bloque{grid-template-columns:1fr}}
+
+/* Ayni */
+.ayni{background:var(--sol)}
+.ayni .marca{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ayni .marca img{width:56px;height:56px;border:3px solid var(--tinta)}
+.ayni h3{font-size:44px;margin:0}
+.ayni .sub{font-size:20px;margin:6px 0 22px}
+.capturas{margin:0 0 30px;border:3px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta);background:var(--tinta)}
+.capturas img{display:block;width:100%;height:auto}
+.hechos{margin:0;padding:0;list-style:none;border-top:3px solid var(--tinta)}
+.hechos li{padding:12px 0;border-bottom:1px solid rgba(21,17,14,.35)}
+.hechos b{font-family:var(--cond);font-size:19px}
+.pila{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px;padding:0;list-style:none}
+.pila li{font:700 15px var(--cond);padding:4px 9px;background:var(--tinta);color:var(--sol)}
+.ayni .btn{background:var(--papel)}
+.ayni .btn.alt{background:var(--sol)}
+figure.sim{margin:34px 0 0;background:#fff;border:3px solid var(--tinta);padding:10px}
+figure.sim img{width:100%;height:auto;display:block}
+figure.sim figcaption{font-size:15px;color:var(--gris);padding:8px 4px 2px}
+
+/* otros proyectos */
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:720px){.lista{grid-template-columns:1fr}}
+.ficha{border:3px solid var(--tinta);background:#fff;padding:22px;position:relative}
+.ficha h3{font-size:27px;margin:0 0 8px}
+.ficha .tipo{font:700 14px var(--cond);color:var(--rojo);margin:0 0 6px}
+.ficha p{margin:0 0 12px;font-size:17px}
+.ficha::before{content:"";position:absolute;left:-3px;top:-3px;width:14px;height:calc(100% + 6px);background:var(--rojo)}
+
+/* servicios */
+.servicios{background:var(--tinta);color:var(--papel)}
+.servicios h2{color:var(--sol)}
+.servicios .lista{gap:0;border-top:2px solid #3a332d}
+.serv{padding:24px 22px 26px 0;border-bottom:2px solid #3a332d}
+.serv h3{font-size:25px;margin:0 0 8px;color:var(--sol)}
+.serv p{margin:0;font-size:17px;color:#E8DFD0}
+
+/* trayectoria */
+.tray{display:grid;grid-template-columns:200px 1fr;gap:10px 26px;margin:0}
+.tray dt{font:700 19px var(--cond);color:var(--rojo)}
+.tray dd{margin:0 0 14px}
+@media (max-width:640px){.tray{grid-template-columns:1fr}.tray dd{margin-bottom:20px}}
+
+/* contacto */
+.contacto{background:var(--rojo);color:#fff;border-bottom:none}
+.contacto h2{color:#fff}
+.contacto p{font-size:21px;max-width:36em}
+.contacto .btn{background:#fff}
+footer{background:var(--tinta);color:#B9AE9E;font-size:14px;padding:22px 0}
+footer a{color:var(--sol)}
+
+html[lang=es] [data-en],html[lang=en] [data-es]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <b>Juan Carlos Villacrés</b>
+  <nav>
+    <a href="#ayni">Ayni</a>
+    <a href="#proyectos"><span data-es>Proyectos</span><span data-en>Projects</span></a>
+    <a href="#servicios"><span data-es>Qué hago</span><span data-en>Services</span></a>
+    <a href="#trayectoria"><span data-es>Trayectoria</span><span data-en>Background</span></a>
+    <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="cuña" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1><span data-es>Ecuaciones</span><span data-en>Equations</span><span class="r" data-es>que se vuelven</span><span class="r" data-en>turned into</span><span>apps</span></h1>
+      <p class="lead" data-es>Soy físico y filósofo en Quito. Diseño y construyo aplicaciones que llevan modelos matemáticos,
+        simulaciones e inteligencia artificial a problemas reales de comunidades, organizaciones y empresas.</p>
+      <p class="lead" data-en>I am a physicist and philosopher based in Quito, Ecuador. I design and build applications that bring
+        mathematical models, simulations and artificial intelligence to real problems of communities, organisations and companies.</p>
+      <div class="btns">
+        <a class="btn" href="#ayni"><span data-es>Ver Ayni, mi app en producción</span><span data-en>See Ayni, my app in production</span></a>
+        <a class="btn alt" href="#contacto"><span data-es>Trabajemos juntos</span><span data-en>Work with me</span></a>
+      </div>
+    </div>
+    <figure class="plano">
+      <canvas id="lv" width="600" height="600" aria-label="Trayectorias del sistema Lotka-Volterra mutualista llegando al equilibrio"></canvas>
+      <figcaption><span data-es>Así decide Ayni quién recibe: capacidades de trueque que se mueven hacia el equilibrio común.</span><span data-en>How Ayni decides who receives: barter capacities moving towards a shared equilibrium.</span><br>
+        <code>ẋ = r·x(1 − αx + βy) · ẏ = r·y(1 + δx − γy)</code></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="ayni" id="ayni"><div class="wrap">
+  <div class="marca"><img src="img/ayni-icono.png" alt=""><h3>Ayni</h3></div>
+  <p class="sub" data-es>Feria digital de trueque sin dinero, en uso en Quito desde diciembre de 2026.</p>
+  <p class="sub" data-en>A money-free digital barter fair, live in Quito since December 2026.</p>
+  <figure class="capturas"><img src="img/ayni-capturas.jpg" width="1560" height="827" loading="lazy"
+    alt="Cuatro pantallas de Ayni: la feria, una oferta, el formulario para dar y recibir y el código de un intercambio"></figure>
+  <div class="bloque">
+    <div>
+      <p data-es>Cada persona ofrece lo que sabe hacer y pide lo que necesita. Ayni encuentra con quién cerrar el intercambio,
+        decide las disputas con las ecuaciones de mi investigación de maestría y guía la entrega con chat, mapa y un código de
+        cumplimiento. Lo diseñé, lo investigué y lo dirigí de principio a fin, desde el modelo matemático hasta el servidor.</p>
+      <p data-en>People offer what they can do and ask for what they need. Ayni finds who to exchange with, settles disputes with
+        the equations from my master's research, and guides each handover with chat, maps and a completion code. I designed,
+        researched and led it end to end, from the mathematical model to the server.</p>
+      <ul class="pila" aria-label="Tecnologías">
+        <li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li><li>PWA</li><li>sentence-transformers</li>
+        <li>OpenCV</li><li>OpenStreetMap</li><li>Web Push</li><li>Linux · Caddy</li><li>pytest</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="https://ayniapp.org" rel="noopener"><span data-es>Abrir la app</span><span data-en>Open the app</span></a>
+        <a class="btn alt" href="https://github.com/Juan-Villacres/Ayni-app" rel="noopener"><span data-es>Ver el código</span><span data-en>Source code</span></a>
+      </div>
+    </div>
+    <ul class="hechos">
+      <li data-es><b>Modelo matemático propio.</b> Disputas resueltas con dinámica Lotka-Volterra mutualista, que reduce el monopolio en el acceso a bienes y servicios.</li>
+      <li data-en><b>Own mathematical model.</b> Disputes settled with mutualistic Lotka-Volterra dynamics that reduce monopoly over access to goods and services.</li>
+      <li data-es><b>IA para emparejar.</b> Modelo de lenguaje multilingüe afinado con pares sintéticos y un reordenador: «me duele una muela» encuentra a «odontóloga».</li>
+      <li data-en><b>AI matching.</b> Fine-tuned multilingual bi-encoder plus a cross-encoder reranker: “my tooth hurts” finds “dentist”.</li>
+      <li data-es><b>Seguridad.</b> Solo mayores de edad, detector de desnudos y filtro semántico contra contenido sobre menores, trata y drogas.</li>
+      <li data-en><b>Safety.</b> Adults only, nudity detector and semantic filter against content on minors, trafficking and drugs.</li>
+      <li data-es><b>Producto completo.</b> Delivery con tiempos por calles reales, eventos comunitarios, avisos push, guía animada y un juego.</li>
+      <li data-en><b>Full product.</b> Delivery with street-based time estimates, community events, push notifications, animated guide and a game.</li>
+      <li data-es><b>Calidad.</b> 206 pruebas automáticas, software libre (AGPL-3.0), solo servicios gratuitos para siempre.</li>
+      <li data-en><b>Quality.</b> 206 automated tests, free software (AGPL-3.0), only forever-free services.</li>
+    </ul>
+  </div>
+  <figure class="sim">
+    <img src="img/ayni-simulacion.jpg" width="1800" height="660"
+      alt="Gráficos: con el árbitro Lotka-Volterra la varianza y el coeficiente de Gini de la capacidad de trueque bajan, mientras que al azar suben">
+    <figcaption data-es>Validación por simulación: con el árbitro Lotka-Volterra la desigualdad (varianza y Gini) baja y se estabiliza; al azar crece.</figcaption>
+    <figcaption data-en>Simulation check: with the Lotka-Volterra arbiter inequality (variance and Gini) falls and stabilises; with random allocation it grows.</figcaption>
+  </figure>
+</div></section>
+
+<section id="proyectos"><div class="wrap">
+  <h2><span data-es>Investigación y proyectos</span><span data-en>Research and projects</span></h2>
+  <div class="lista">
+    <article class="ficha">
+      <p class="tipo" data-es>Modelado basado en agentes · machine learning</p><p class="tipo" data-en>Agent-based modelling · machine learning</p>
+      <h3 data-es>Trueque regulado por ecuaciones de Lotka-Volterra</h3><h3 data-en>Barter regulated by Lotka-Volterra equations</h3>
+      <p data-es>Tesis de la maestría en Inteligencia Artificial: una sociedad artificial de agentes que truequean, analizada con random forest. Es la base científica de Ayni.</p>
+      <p data-en>AI master's thesis: an artificial society of bartering agents, analysed with random forests. It is the scientific basis of Ayni.</p>
+      <a href="https://github.com/Juan-Villacres/TFM-ABM-Barter-Society" rel="noopener"><span data-es>Código en GitHub</span><span data-en>Code on GitHub</span></a>
+    </article>
+    <article class="ficha">
+      <p class="tipo" data-es>Física teórica · AIP</p><p class="tipo" data-en>Theoretical physics · AIP</p>
+      <h3 data-es>La ecuación de Schrödinger desde la información de Fisher</h3><h3 data-en>Schrödinger's equation from Fisher information</h3>
+      <p data-es>Artículo publicado que deriva las ecuaciones de Schrödinger a partir de una restricción de información de Fisher.</p>
+      <p data-en>Published paper deriving Schrödinger's equations from a Fisher-information constraint.</p>
+    </article>
+    <article class="ficha">
+      <p class="tipo" data-es>Filosofía · ontología</p><p class="tipo" data-en>Philosophy · ontology</p>
+      <h3 data-es>Una ontología panexperiencialista</h3><h3 data-en>A panexperientialist ontology</h3>
+      <p data-es>Disertación del MPhil en la Universidad de Edimburgo. Programa de investigación: la identidad como diferencia y las dos naturalezas de la realidad.</p>
+      <p data-en>MPhil dissertation at the University of Edinburgh. Research programme: identity as difference and the two natures of reality.</p>
+    </article>
+    <article class="ficha">
+      <p class="tipo" data-es>Edición académica</p><p class="tipo" data-en>Academic editing</p>
+      <h3 data-es>Introducción a la Filosofía Analítica, vols. 1 y 2</h3><h3 data-en>Introduction to Analytic Philosophy, vols. 1 and 2</h3>
+      <p data-es>Editor de los dos volúmenes, publicados por la Universidad Central del Ecuador y la Fundación Filosófica.</p>
+      <p data-en>Editor of both volumes, published by Universidad Central del Ecuador and Fundación Filosófica.</p>
+    </article>
+    <!-- Para agregar una nueva app, copia una <article class="ficha"> y cambia sus textos y enlaces. -->
+  </div>
+</div></section>
+
+<section class="servicios" id="servicios"><div class="wrap">
+  <h2><span data-es>Qué puedo hacer por ti</span><span data-en>What I can do for you</span></h2>
+  <div class="lista">
+    <div class="serv"><h3 data-es>Apps de principio a fin</h3><h3 data-en>Apps end to end</h3>
+      <p data-es>De la idea al servidor: diseño, reglas, interfaz para celular, base de datos, puesta en internet y pruebas.</p>
+      <p data-en>From idea to server: design, rules, mobile interface, database, deployment and testing.</p></div>
+    <div class="serv"><h3 data-es>Ciencia de datos e IA</h3><h3 data-en>Data science and AI</h3>
+      <p data-es>Modelos de lenguaje para buscar y emparejar, clasificación, análisis estadístico y visualización de datos.</p>
+      <p data-en>Language models for search and matching, classification, statistical analysis and data visualisation.</p></div>
+    <div class="serv"><h3 data-es>Modelos y simulación</h3><h3 data-en>Modelling and simulation</h3>
+      <p data-es>Ecuaciones diferenciales, modelos basados en agentes y sistemas complejos para decidir antes de invertir.</p>
+      <p data-en>Differential equations, agent-based models and complex systems to test decisions before investing.</p></div>
+    <div class="serv"><h3 data-es>Tecnología con criterio</h3><h3 data-en>Technology with judgement</h3>
+      <p data-es>Ética, seguridad y moderación desde el diseño; formación de equipos en matemáticas, estadística y pensamiento crítico.</p>
+      <p data-en>Ethics, safety and moderation by design; team training in mathematics, statistics and critical thinking.</p></div>
+  </div>
+</div></section>
+
+<section id="trayectoria"><div class="wrap">
+  <h2><span data-es>Trayectoria</span><span data-en>Background</span></h2>
+  <dl class="tray">
+    <dt data-es>Formación</dt><dt data-en>Education</dt>
+    <dd data-es>Física, con honores (Escuela Politécnica Nacional, Quito) · MPhil en Filosofía (University of Edinburgh, 2015, beca SENESCYT) · Máster en Inteligencia Artificial · Máster en Ciencia Política · Máster en Ecología Política y Alternativas al Desarrollo (UASB).</dd>
+    <dd data-en>BSc Physics with honours (Escuela Politécnica Nacional, Quito) · MPhil Philosophy (University of Edinburgh, 2015, SENESCYT scholarship) · MSc Artificial Intelligence · Master's in Political Science · Master's in Political Ecology and Alternatives to Development (UASB).</dd>
+    <dt data-es>Docencia</dt><dt data-en>Teaching</dt>
+    <dd data-es>15 años enseñando en universidades matemáticas, física, sistemas complejos, estadística y filosofía. Hoy: Álgebra Lineal y Ecuaciones Diferenciales (EPN); Sistemas Complejos y Análisis Formal (UTE). Antes, experiencia de usuario y tecnología digital (UDLA).</dd>
+    <dd data-en>15 years teaching mathematics, physics, complex systems, statistics and philosophy at university level. Currently: Linear Algebra and Differential Equations (EPN); Complex Systems and Formal Analysis (UTE). Previously, user experience and digital technology (UDLA).</dd>
+    <dt data-es>Idiomas</dt><dt data-en>Languages</dt>
+    <dd data-es>Español e inglés.</dd>
+    <dd data-en>Spanish and English.</dd>
+  </dl>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="wrap">
+  <h2><span data-es>Conversemos</span><span data-en>Let's talk</span></h2>
+  <p data-es>Busco proyectos como consultor, desarrollador de apps o científico de datos, en remoto o en Quito.</p>
+  <p data-en>I am open to work as a consultant, app developer or data scientist, remotely or in Quito.</p>
+  <div class="btns" id="enlaces">
+    <a class="btn" href="https://github.com/Juan-Villacres" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 Juan Carlos Villacrés Bolaños · <span data-es>Hecho con software libre y alojado gratis en</span><span data-en>Built with free software, hosted for free on</span> <a href="https://pages.github.com/">GitHub Pages</a>.
+</div></footer>
+
+<script>
+// ── Datos de contacto: complétalos aquí y aparecerán como botones ──
+const CONTACTO = {
+  linkedin: "",   // por ejemplo "https://www.linkedin.com/in/tu-usuario"
+  correo: "",     // por ejemplo "nombre@ejemplo.com"
+};
+(() => {
+  const box = document.getElementById("enlaces");
+  if (CONTACTO.linkedin) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="${CONTACTO.linkedin}" rel="noopener">LinkedIn</a>`);
+  if (CONTACTO.correo) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="mailto:${CONTACTO.correo}"><span data-es>Escríbeme</span><span data-en>Email me</span></a>`);
+})();
+
+// ── Idioma ──
+(() => {
+  const b = document.getElementById("lang"), html = document.documentElement;
+  const set = l => { html.lang = l; b.textContent = l === "es" ? "EN" : "ES";
+    b.setAttribute("aria-label", l === "es" ? "Change language to English" : "Cambiar a español");
+    try { localStorage.setItem("lang", l); } catch {} };
+  let l = "es"; try { l = localStorage.getItem("lang") || (navigator.language || "es").slice(0, 2); } catch {}
+  set(l === "en" ? "en" : "es");
+  b.onclick = () => set(html.lang === "es" ? "en" : "es");
+})();
+
+// ── Plano de fase del sistema Lotka-Volterra mutualista (los parámetros de Ayni) ──
+(() => {
+  const cv = document.getElementById("lv"), g = cv.getContext("2d");
+  const r = 0.01, a = 0.2, b = 0.1, d = 0.1, c = 0.2, MAX = 20, N = 600;
+  const P = v => 40 + v / MAX * (N - 80);                     // capacidad → píxel
+  const f = (x, y) => [r * x * (1 - a * x + b * y), r * y * (1 + d * x - c * y)];
+  const colores = ["#F5C000", "#D3261C", "#F6F1E7", "#7FA7FF"];
+  const nueva = () => ({ x: 0.6 + Math.random() * 18.5, y: 0.6 + Math.random() * 18.5, k: 0, col: colores[Math.random() * 4 | 0], path: [] });
+  let tr = Array.from({ length: 14 }, nueva);
+  const fondo = () => {
+    g.fillStyle = "#15110E"; g.fillRect(0, 0, N, N);
+    g.strokeStyle = "#2E2722"; g.lineWidth = 1;
+    for (let v = 0; v <= MAX; v += 5) { g.beginPath(); g.moveTo(P(v), P(0)); g.lineTo(P(v), P(MAX)); g.stroke();
+      g.beginPath(); g.moveTo(P(0), N - P(v)); g.lineTo(P(MAX), N - P(v)); g.stroke(); }
+    g.fillStyle = "#8A7F73"; g.font = "15px Georgia, serif";
+    g.fillText("x", P(MAX) - 4, N - P(0) + 26); g.fillText("y", P(0) - 26, N - P(MAX) + 4);
+    g.strokeStyle = "#F5C000"; g.lineWidth = 2; g.beginPath(); g.arc(P(10), N - P(10), 9, 0, 7); g.stroke();
+  };
+  const paso = t => { for (let i = 0; i < 4; i++) { const [u, v] = f(t.x, t.y); t.x += u * 0.8; t.y += v * 0.8; } t.k++; t.path.push([t.x, t.y]); };
+  const dibuja = () => {
+    fondo();
+    for (const t of tr) {
+      g.strokeStyle = t.col; g.lineWidth = 2.2; g.globalAlpha = .9; g.beginPath();
+      t.path.forEach(([x, y], i) => i ? g.lineTo(P(x), N - P(y)) : g.moveTo(P(x), N - P(y))); g.stroke();
+      g.globalAlpha = 1; const [x, y] = t.path[t.path.length - 1] || [t.x, t.y];
+      g.fillStyle = t.col; g.beginPath(); g.arc(P(x), N - P(y), 5, 0, 7); g.fill();
+    }
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { tr.forEach(t => { for (let i = 0; i < 400; i++) paso(t); }); dibuja(); return; }
+  const loop = () => {
+    tr.forEach(t => paso(t));
+    tr = tr.map(t => t.k > 420 ? nueva() : t);
+    dibuja(); requestAnimationFrame(loop);
+  };
+  loop();
+})();
+</script>
+</body>
+</html>

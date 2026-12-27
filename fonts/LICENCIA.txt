@@ -1,0 +1,5 @@
+TeX Gyre Heros Condensed (Bold, Bold Italic)
+Copyright 2007-2011 B. Jackowski, J.M. Nowacki (GUST e-foundry).
+Distribuida bajo la GUST Font License (licencia libre):
+http://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+Se incluye un subconjunto de caracteres latinos convertido a WOFF.
