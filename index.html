@@ -248,11 +248,11 @@ html[lang=es] [data-en],html[lang=en] [data-es]{display:none!important}
   <h2><span data-es>Trayectoria</span><span data-en>Background</span></h2>
   <dl class="tray">
     <dt data-es>Formación</dt><dt data-en>Education</dt>
-    <dd data-es>Física, con honores (Escuela Politécnica Nacional, Quito) · MPhil en Filosofía (University of Edinburgh, 2015, beca SENESCYT) · Máster en Inteligencia Artificial · Máster en Ciencia Política · Máster en Ecología Política y Alternativas al Desarrollo (UASB).</dd>
-    <dd data-en>BSc Physics with honours (Escuela Politécnica Nacional, Quito) · MPhil Philosophy (University of Edinburgh, 2015, SENESCYT scholarship) · MSc Artificial Intelligence · Master's in Political Science · Master's in Political Ecology and Alternatives to Development (UASB).</dd>
+    <dd data-es>Física, con honores (Escuela Politécnica Nacional, Quito) · MPhil en Filosofía (University of Edinburgh, 2015, beca SENESCYT) · Máster en Inteligencia Artificial · Máster en Ecología Política y Alternativas al Desarrollo (UASB).</dd>
+    <dd data-en>BSc Physics with honours (Escuela Politécnica Nacional, Quito) · MPhil Philosophy (University of Edinburgh, 2015, SENESCYT scholarship) · MSc Artificial Intelligence · Master's in Political Ecology and Alternatives to Development (UASB).</dd>
     <dt data-es>Docencia</dt><dt data-en>Teaching</dt>
-    <dd data-es>15 años enseñando en universidades matemáticas, física, sistemas complejos, estadística y filosofía. Hoy: Álgebra Lineal y Ecuaciones Diferenciales (EPN); Sistemas Complejos y Análisis Formal (UTE). Antes, experiencia de usuario y tecnología digital (UDLA).</dd>
-    <dd data-en>15 years teaching mathematics, physics, complex systems, statistics and philosophy at university level. Currently: Linear Algebra and Differential Equations (EPN); Complex Systems and Formal Analysis (UTE). Previously, user experience and digital technology (UDLA).</dd>
+    <dd data-es>15 años enseñando en universidades matemáticas, física, sistemas complejos, estadística y filosofía. Hoy: Álgebra Lineal y Ecuaciones Diferenciales (EPN); Sistemas Complejos y Análisis Formal (UTE). Antes, experiencia de usuario y tecnología digital (UIDE, Facultad de Ciencias de la Computación).</dd>
+    <dd data-en>15 years teaching mathematics, physics, complex systems, statistics and philosophy at university level. Currently: Linear Algebra and Differential Equations (EPN); Complex Systems and Formal Analysis (UTE). Previously, user experience and digital technology (UIDE, School of Computer Science).</dd>
     <dt data-es>Idiomas</dt><dt data-en>Languages</dt>
     <dd data-es>Español e inglés.</dd>
     <dd data-en>Spanish and English.</dd>
@@ -276,13 +276,15 @@ html[lang=es] [data-en],html[lang=en] [data-es]{display:none!important}
 <script>
 // ── Datos de contacto: complétalos aquí y aparecerán como botones ──
 const CONTACTO = {
-  linkedin: "",   // por ejemplo "https://www.linkedin.com/in/tu-usuario"
-  correo: "",     // por ejemplo "nombre@ejemplo.com"
+  celular: "+593 99 102 1965",
+  correo: "jvillacresb@gmail.com",
+  linkedin: "https://www.linkedin.com/in/juan-carlos-villacr%C3%A9s-bola%C3%B1os-8737179b",
 };
 (() => {
   const box = document.getElementById("enlaces");
   if (CONTACTO.linkedin) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="${CONTACTO.linkedin}" rel="noopener">LinkedIn</a>`);
-  if (CONTACTO.correo) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="mailto:${CONTACTO.correo}"><span data-es>Escríbeme</span><span data-en>Email me</span></a>`);
+  if (CONTACTO.correo) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="mailto:${CONTACTO.correo}">${CONTACTO.correo}</a>`);
+  if (CONTACTO.celular) box.insertAdjacentHTML("afterbegin", `<a class="btn" href="tel:${CONTACTO.celular.replace(/\s/g, "")}">${CONTACTO.celular}</a>`);
 })();
 
 // ── Idioma ──
